@@ -47,8 +47,8 @@ $formOpen = $showNew || $c !== null;
 </form>
 <?php endif; ?>
 
-<form method="get" action="/customers" style="margin-bottom:14px;display:flex;gap:10px;">
-  <input type="text" name="q" placeholder="Search name, GSTIN, phone, email..." value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>" style="padding:8px 12px;border:1px solid var(--color-border);border-radius:8px;min-width:280px;">
+<form method="get" action="/customers" class="flex-wrap" style="margin-bottom:14px;display:flex;gap:10px;">
+  <input type="text" name="q" placeholder="Search name, GSTIN, phone, email..." class="flex-grow-1" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>" style="padding:8px 12px;border:1px solid var(--color-border);border-radius:8px;min-width:280px;">
   <select name="status" style="padding:8px 12px;border:1px solid var(--color-border);border-radius:8px;">
     <option value="active" <?= $status === 'active' ? 'selected' : '' ?>>Active</option>
     <option value="inactive" <?= $status === 'inactive' ? 'selected' : '' ?>>Inactive</option>
@@ -57,21 +57,23 @@ $formOpen = $showNew || $c !== null;
   <button type="submit" class="btn btn-secondary">Filter</button>
 </form>
 
-<table class="data-table">
-  <thead><tr><th>Name</th><th>State</th><th>GSTIN</th><th>Phone</th><th>Email</th><th>Status</th><th></th></tr></thead>
-  <tbody>
-    <?php foreach ($result['rows'] as $row): ?>
-      <tr>
-        <td><?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?></td>
-        <td><?= htmlspecialchars($row['state'] ?? '', ENT_QUOTES, 'UTF-8') ?> <?= $row['state_code'] ? '(' . htmlspecialchars($row['state_code'], ENT_QUOTES, 'UTF-8') . ')' : '' ?></td>
-        <td><?= htmlspecialchars($row['gstin'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-        <td><?= htmlspecialchars($row['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-        <td><?= htmlspecialchars($row['email'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-        <td><?= $row['is_active'] ? '<span class="badge badge-paid">Active</span>' : '<span class="badge badge-cancelled">Inactive</span>' ?></td>
-        <td><a href="/customers?edit=<?= (int) $row['id'] ?>">Edit</a></td>
-      </tr>
-    <?php endforeach; ?>
-    <?php if (!$result['rows']): ?><tr><td colspan="7" class="empty-row">No customers found.</td></tr><?php endif; ?>
-  </tbody>
-</table>
+<div class="table-responsive">
+  <table class="data-table">
+    <thead><tr><th>Name</th><th>State</th><th>GSTIN</th><th>Phone</th><th>Email</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <?php foreach ($result['rows'] as $row): ?>
+        <tr>
+          <td><?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?></td>
+          <td><?= htmlspecialchars($row['state'] ?? '', ENT_QUOTES, 'UTF-8') ?> <?= $row['state_code'] ? '(' . htmlspecialchars($row['state_code'], ENT_QUOTES, 'UTF-8') . ')' : '' ?></td>
+          <td><?= htmlspecialchars($row['gstin'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
+          <td><?= htmlspecialchars($row['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
+          <td><?= htmlspecialchars($row['email'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
+          <td><?= $row['is_active'] ? '<span class="badge badge-paid">Active</span>' : '<span class="badge badge-cancelled">Inactive</span>' ?></td>
+          <td><a href="/customers?edit=<?= (int) $row['id'] ?>">Edit</a></td>
+        </tr>
+      <?php endforeach; ?>
+      <?php if (!$result['rows']): ?><tr><td colspan="7" class="empty-row">No customers found.</td></tr><?php endif; ?>
+    </tbody>
+  </table>
+</div>
 <p style="color:var(--color-text-muted);font-size:13px;margin-top:10px;"><?= (int) $result['total'] ?> customer(s) total.</p>

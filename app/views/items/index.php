@@ -46,8 +46,8 @@ $formOpen = $showNew || $formItem !== null;
 </form>
 <?php endif; ?>
 
-<form method="get" action="/items" style="margin-bottom:14px;display:flex;gap:10px;">
-  <input type="text" name="q" placeholder="Search code, name, HSN..." value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>" style="padding:8px 12px;border:1px solid var(--color-border);border-radius:8px;min-width:260px;">
+<form method="get" action="/items" class="flex-wrap" style="margin-bottom:14px;display:flex;gap:10px;">
+  <input type="text" name="q" placeholder="Search code, name, HSN..." class="flex-grow-1" value="<?= htmlspecialchars($q, ENT_QUOTES, 'UTF-8') ?>" style="padding:8px 12px;border:1px solid var(--color-border);border-radius:8px;min-width:260px;">
   <select name="status" style="padding:8px 12px;border:1px solid var(--color-border);border-radius:8px;">
     <option value="active" <?= $status === 'active' ? 'selected' : '' ?>>Active</option>
     <option value="inactive" <?= $status === 'inactive' ? 'selected' : '' ?>>Inactive</option>
@@ -56,29 +56,31 @@ $formOpen = $showNew || $formItem !== null;
   <button type="submit" class="btn btn-secondary">Filter</button>
 </form>
 
-<table class="data-table">
-  <thead><tr><th>Code</th><th>Name</th><th>HSN/SAC</th><th>Unit</th><th>Price</th><th>GST</th><th>Status</th><th></th></tr></thead>
-  <tbody>
-    <?php foreach ($result['rows'] as $item): ?>
-      <tr>
-        <td><?= htmlspecialchars($item['item_code'], ENT_QUOTES, 'UTF-8') ?></td>
-        <td><?= htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8') ?></td>
-        <td><?= htmlspecialchars($item['hsn_sac'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-        <td><?= htmlspecialchars($item['unit'], ENT_QUOTES, 'UTF-8') ?></td>
-        <td>₹<?= $fmt($item['price']) ?></td>
-        <td><?= $fmt($item['gst_rate']) ?>%</td>
-        <td><?= $item['is_active'] ? '<span class="badge badge-paid">Active</span>' : '<span class="badge badge-cancelled">Inactive</span>' ?></td>
-        <td>
-          <a href="/items?edit=<?= (int) $item['id'] ?>">Edit</a>
-          <form method="post" action="/items/<?= (int) $item['id'] ?>" style="display:inline" onsubmit="return confirm('Delete this item? This cannot be undone.');">
-            <?= Csrf::field() ?>
-            <input type="hidden" name="_method" value="DELETE">
-            <button type="submit" class="btn-link" style="color:var(--color-danger)">Delete</button>
-          </form>
-        </td>
-      </tr>
-    <?php endforeach; ?>
-    <?php if (!$result['rows']): ?><tr><td colspan="8" class="empty-row">No items found.</td></tr><?php endif; ?>
-  </tbody>
-</table>
+<div class="table-responsive">
+  <table class="data-table">
+    <thead><tr><th>Code</th><th>Name</th><th>HSN/SAC</th><th>Unit</th><th>Price</th><th>GST</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <?php foreach ($result['rows'] as $item): ?>
+        <tr>
+          <td><?= htmlspecialchars($item['item_code'], ENT_QUOTES, 'UTF-8') ?></td>
+          <td><?= htmlspecialchars($item['name'], ENT_QUOTES, 'UTF-8') ?></td>
+          <td><?= htmlspecialchars($item['hsn_sac'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
+          <td><?= htmlspecialchars($item['unit'], ENT_QUOTES, 'UTF-8') ?></td>
+          <td>₹<?= $fmt($item['price']) ?></td>
+          <td><?= $fmt($item['gst_rate']) ?>%</td>
+          <td><?= $item['is_active'] ? '<span class="badge badge-paid">Active</span>' : '<span class="badge badge-cancelled">Inactive</span>' ?></td>
+          <td>
+            <a href="/items?edit=<?= (int) $item['id'] ?>">Edit</a>
+            <form method="post" action="/items/<?= (int) $item['id'] ?>" style="display:inline" onsubmit="return confirm('Delete this item? This cannot be undone.');">
+              <?= Csrf::field() ?>
+              <input type="hidden" name="_method" value="DELETE">
+              <button type="submit" class="btn-link" style="color:var(--color-danger)">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <?php endforeach; ?>
+      <?php if (!$result['rows']): ?><tr><td colspan="8" class="empty-row">No items found.</td></tr><?php endif; ?>
+    </tbody>
+  </table>
+</div>
 <p style="color:var(--color-text-muted);font-size:13px;margin-top:10px;"><?= (int) $result['total'] ?> item(s) total.</p>

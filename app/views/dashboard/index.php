@@ -21,22 +21,24 @@ $fmt = fn($n) => number_format((float) $n, 2);
 </div>
 
 <h2>Recent Invoices</h2>
-<table class="data-table">
-  <thead>
-    <tr><th>Invoice #</th><th>Customer</th><th>Date</th><th>Status</th><th>Amount</th></tr>
-  </thead>
-  <tbody>
-    <?php foreach ($recentInvoices as $inv): ?>
-      <tr>
-        <td><a href="/invoices/<?= (int) $inv['id'] ?>"><?= htmlspecialchars($inv['invoice_number'] ?? '(draft)', ENT_QUOTES, 'UTF-8') ?></a></td>
-        <td><?= htmlspecialchars($inv['customer_name'], ENT_QUOTES, 'UTF-8') ?></td>
-        <td><?= htmlspecialchars($inv['invoice_date'], ENT_QUOTES, 'UTF-8') ?></td>
-        <td><span class="badge badge-<?= htmlspecialchars($inv['status'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($inv['status'], ENT_QUOTES, 'UTF-8') ?></span></td>
-        <td>₹<?= $fmt($inv['grand_total']) ?></td>
-      </tr>
-    <?php endforeach; ?>
-    <?php if (!$recentInvoices): ?>
-      <tr><td colspan="5" class="empty-row">No invoices yet.</td></tr>
-    <?php endif; ?>
-  </tbody>
-</table>
+<div class="table-responsive">
+  <table class="data-table">
+    <thead>
+      <tr><th>Invoice #</th><th>Customer</th><th>Date</th><th>Status</th><th>Amount</th></tr>
+    </thead>
+    <tbody>
+      <?php foreach ($recentInvoices as $inv): ?>
+        <tr>
+          <td><a href="/invoices/<?= (int) $inv['id'] ?>"><?= htmlspecialchars($inv['invoice_number'] ?? '(draft)', ENT_QUOTES, 'UTF-8') ?></a></td>
+          <td><?= htmlspecialchars($inv['customer_name'], ENT_QUOTES, 'UTF-8') ?></td>
+          <td><?= htmlspecialchars($inv['invoice_date'], ENT_QUOTES, 'UTF-8') ?></td>
+          <td><span class="badge badge-<?= htmlspecialchars($inv['status'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($inv['status'], ENT_QUOTES, 'UTF-8') ?></span></td>
+          <td>₹<?= $fmt($inv['grand_total']) ?></td>
+        </tr>
+      <?php endforeach; ?>
+      <?php if (!$recentInvoices): ?>
+        <tr><td colspan="5" class="empty-row">No invoices yet.</td></tr>
+      <?php endif; ?>
+    </tbody>
+  </table>
+</div>

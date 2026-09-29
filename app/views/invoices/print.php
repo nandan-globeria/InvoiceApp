@@ -100,7 +100,7 @@ $isIntraState = !empty($invoice['customer_state_code']) && !empty($settings['sta
         <td><?= $i + 1 ?></td>
         <td><?= htmlspecialchars($it['item_name'], ENT_QUOTES, 'UTF-8') ?></td>
         <td><?= htmlspecialchars($it['hsn_sac'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-        <td class="num"><?= rtrim(rtrim(number_format((float) $it['quantity'], 3), '0'), '.') ?> <?= htmlspecialchars($it['unit'], ENT_QUOTES, 'UTF-8') ?></td>
+        <td class="num"><?= rtrim(rtrim(number_format((float) $it['quantity'], 3), '0'), '.') ?></td>
         <td class="num">₹<?= $fmt($it['rate']) ?></td>
         <td class="num">₹<?= $fmt($it['discount_amount']) ?></td>
         <td class="num">₹<?= $fmt($it['taxable_amount']) ?></td>

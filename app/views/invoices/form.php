@@ -35,39 +35,47 @@ $defaultDue = date('Y-m-d', strtotime('+15 days'));
     <div><label>Due Date</label><input type="date" name="due_date" value="<?= htmlspecialchars($invoice['due_date'] ?? $defaultDue, ENT_QUOTES, 'UTF-8') ?>"></div>
   </div>
 
-  <table class="item-row-table">
-    <thead>
-      <tr><th style="width:30%">Item</th><th>HSN/SAC</th><th>Unit</th><th>GST</th><th>Rate</th><th>Qty</th><th>Discount</th><th></th></tr>
-    </thead>
-    <tbody id="item-rows"></tbody>
-  </table>
-  <button type="button" id="add-row-btn" class="btn btn-secondary">+ Add Item</button>
+  <div class="card mt-3">
 
-  <template id="item-row-template">
-    <tr>
-      <td class="item-autocomplete-wrap">
-        <input type="text" class="item-search-input" placeholder="Search item code or name..." autocomplete="off">
-        <input type="hidden" name="item_id[]">
-        <div class="item-autocomplete-results" style="display:none;"></div>
-      </td>
-      <td class="hsn-cell"></td>
-      <td class="unit-cell"></td>
-      <td class="gst-cell"></td>
-      <td><input type="number" step="0.01" min="0" name="rate[]" style="width:100px;"></td>
-      <td><input type="number" step="0.001" min="0" name="quantity[]" style="width:80px;" value="1"></td>
-      <td><input type="number" step="0.01" min="0" name="discount_amount[]" style="width:90px;" value="0"></td>
-      <td><button type="button" class="btn-link remove-row-btn" style="color:var(--color-danger)">Remove</button></td>
-    </tr>
-  </template>
+    <div class="table-responsive">
+      <table class="item-row-table mt-0 mb-0">
+        <thead>
+          <tr class="bg-light"><th style="width:30%">Item</th><th>HSN/SAC</th><th>Unit</th><th>GST</th><th>Rate</th><th>Qty</th><th>Discount</th><th></th></tr>
+        </thead>
+        <tbody id="item-rows"></tbody>
+      </table>
+    </div>
 
-  <div class="totals-box">
-    <div><span>Subtotal</span><span id="t-subtotal">₹0.00</span></div>
-    <div><span>Discount</span><span id="t-discount">₹0.00</span></div>
-    <div><span>Taxable Amount</span><span id="t-taxable">₹0.00</span></div>
-    <div><span>CGST</span><span id="t-cgst">₹0.00</span></div>
-    <div><span>SGST</span><span id="t-sgst">₹0.00</span></div>
-    <div><span>IGST</span><span id="t-igst">₹0.00</span></div>
-    <div class="grand-total"><span>Grand Total</span><span id="t-grand">₹0.00</span></div>
+    <div class="card-body">
+      <button type="button" id="add-row-btn" class="btn btn-secondary">+ Add Item</button>
+
+      <template id="item-row-template">
+        <tr>
+          <td class="item-autocomplete-wrap">
+            <input type="text" class="item-search-input" placeholder="Search item code or name..." autocomplete="off">
+            <input type="hidden" name="item_id[]">
+            <div class="item-autocomplete-results" style="display:none;"></div>
+          </td>
+          <td class="hsn-cell"></td>
+          <td class="unit-cell"></td>
+          <td class="gst-cell"></td>
+          <td><input type="number" step="0.01" min="0" name="rate[]" style="width:100px;"></td>
+          <td><input type="number" step="0.001" min="0" name="quantity[]" style="width:80px;" value="1"></td>
+          <td><input type="number" step="0.01" min="0" name="discount_amount[]" style="width:90px;" value="0"></td>
+          <td><button type="button" class="btn-link remove-row-btn" style="color:var(--color-danger)">Remove</button></td>
+        </tr>
+      </template>
+
+      <div class="totals-box">
+        <div><span>Subtotal</span><span id="t-subtotal">₹0.00</span></div>
+        <div><span>Discount</span><span id="t-discount">₹0.00</span></div>
+        <div><span>Taxable Amount</span><span id="t-taxable">₹0.00</span></div>
+        <div><span>CGST</span><span id="t-cgst">₹0.00</span></div>
+        <div><span>SGST</span><span id="t-sgst">₹0.00</span></div>
+        <div><span>IGST</span><span id="t-igst">₹0.00</span></div>
+        <div class="grand-total"><span>Grand Total</span><span id="t-grand">₹0.00</span></div>
+      </div>
+    </div>
   </div>
 
   <div class="form-grid" style="max-width:900px;margin-top:20px;">

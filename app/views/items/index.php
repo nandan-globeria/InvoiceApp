@@ -20,28 +20,36 @@ $formOpen = $showNew || $formItem !== null;
 </div>
 
 <?php if ($formOpen): ?>
-<form method="post" action="<?= $formItem ? '/items/' . (int) $formItem['id'] : '/items' ?>" class="form-grid" style="background:#fff;border:1px solid var(--color-border);border-radius:8px;padding:18px;margin-bottom:24px;">
+<form method="post" action="<?= $formItem ? '/items/' . (int) $formItem['id'] : '/items' ?>" style="max-width:600px;">
   <?= Csrf::field() ?>
   <?php if ($formItem): ?><input type="hidden" name="_method" value="PUT"><?php endif; ?>
-
-  <div><label>Item Code</label><input name="item_code" required value="<?= htmlspecialchars($formItem['item_code'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div>
-  <div><label>Item Name</label><input name="name" required value="<?= htmlspecialchars($formItem['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div>
-  <div><label>HSN/SAC</label><input name="hsn_sac" value="<?= htmlspecialchars($formItem['hsn_sac'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div>
-  <div><label>Unit</label><input name="unit" value="<?= htmlspecialchars($formItem['unit'] ?? 'NOS', ENT_QUOTES, 'UTF-8') ?>"></div>
-  <div><label>Price</label><input name="price" type="number" step="0.01" min="0" required value="<?= htmlspecialchars((string) ($formItem['price'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></div>
-  <div>
-    <label>GST Rate</label>
-    <select name="gst_rate_id" required>
-      <?php foreach ($gstRates as $g): ?>
-        <option value="<?= (int) $g['id'] ?>" <?= (isset($formItem['gst_rate_id']) && (int) $formItem['gst_rate_id'] === (int) $g['id']) ? 'selected' : '' ?>><?= htmlspecialchars($g['label'], ENT_QUOTES, 'UTF-8') ?></option>
-      <?php endforeach; ?>
-    </select>
-  </div>
-  <div class="form-full"><label>Description</label><textarea name="description" rows="2"><?= htmlspecialchars($formItem['description'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea></div>
-  <div><label><input type="checkbox" name="is_active" value="1" <?= (!isset($formItem) || $formItem['is_active']) ? 'checked' : '' ?> style="width:auto"> Active</label></div>
-  <div class="form-full">
-    <button type="submit" class="btn btn-primary"><?= $formItem ? 'Save Changes' : 'Create Item' ?></button>
-    <a href="/items" class="btn btn-secondary">Cancel</a>
+  <div class="card mb-3">
+    <div class="card-header bg-light">
+    <h3>Add Item</h3>
+    </div>
+    <div class="card-body">
+      <div class="form-grid" style="max-width:1800px;">
+        <div><label>Item Code</label><input name="item_code" required value="<?= htmlspecialchars($formItem['item_code'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div>
+        <div><label>Item Name</label><input name="name" required value="<?= htmlspecialchars($formItem['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div>
+        <div><label>HSN/SAC</label><input name="hsn_sac" value="<?= htmlspecialchars($formItem['hsn_sac'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div>
+        <div><label>Total Units</label><input name="unit" value="<?= htmlspecialchars($formItem['unit'] ?? 'NOS', ENT_QUOTES, 'UTF-8') ?>"></div>
+        <div><label>Per Item Price</label><input name="price" type="number" step="0.01" min="0" required value="<?= htmlspecialchars((string) ($formItem['price'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></div>
+        <div>
+          <label>GST Rate</label>
+          <select name="gst_rate_id" required>
+            <?php foreach ($gstRates as $g): ?>
+              <option value="<?= (int) $g['id'] ?>" <?= (isset($formItem['gst_rate_id']) && (int) $formItem['gst_rate_id'] === (int) $g['id']) ? 'selected' : '' ?>><?= htmlspecialchars($g['label'], ENT_QUOTES, 'UTF-8') ?></option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+        <div class="form-full"><label>Description</label><textarea name="description" rows="2"><?= htmlspecialchars($formItem['description'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea></div>
+        <div><label><input type="checkbox" name="is_active" value="1" <?= (!isset($formItem) || $formItem['is_active']) ? 'checked' : '' ?> style="width:auto"> Active</label></div>
+        <div class="form-full">
+          <button type="submit" class="btn btn-primary"><?= $formItem ? 'Save Changes' : 'Create Item' ?></button>
+          <a href="/items" class="btn btn-secondary">Cancel</a>
+        </div>
+      </div>
+    </div>
   </div>
 </form>
 <?php endif; ?>

@@ -17,11 +17,16 @@ $formOpen = $showNew || $c !== null;
 <div class="quick-actions"><a href="/customers?new=1" class="btn btn-primary">+ New Customer</a></div>
 
 <?php if ($formOpen): ?>
-<form method="post" action="<?= $c ? '/customers/' . (int) $c['id'] : '/customers' ?>" class="form-grid" style="background:#fff;border:1px solid var(--color-border);border-radius:8px;padding:18px;margin-bottom:24px;">
+<form method="post" action="<?= $c ? '/customers/' . (int) $c['id'] : '/customers' ?>" style="max-width:600px;">
   <?= Csrf::field() ?>
   <?php if ($c): ?><input type="hidden" name="_method" value="PUT"><?php endif; ?>
-
-  <div class="form-full"><label>Customer / Company Name</label><input name="name" required value="<?= htmlspecialchars($c['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div>
+    <div class="card mb-3">
+      <div class="card-header bg-light">
+      <h3>Add Customer</h3>
+      </div>
+      <div class="card-body">
+        <div class="form-grid" style="max-width:1800px;">
+            <div class="form-full"><label>Customer / Company Name</label><input name="name" required value="<?= htmlspecialchars($c['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div>
   <div class="form-full"><label>Address</label><textarea name="address" rows="2"><?= htmlspecialchars($c['address'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea></div>
   <div><label>Phone</label><input name="phone" value="<?= htmlspecialchars($c['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div>
   <div><label>Email</label><input type="email" name="email" value="<?= htmlspecialchars($c['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"></div>
@@ -44,6 +49,9 @@ $formOpen = $showNew || $c !== null;
     <button type="submit" class="btn btn-primary"><?= $c ? 'Save Changes' : 'Create Customer' ?></button>
     <a href="/customers" class="btn btn-secondary">Cancel</a>
   </div>
+        </div>
+      </div>
+    </div>
 </form>
 <?php endif; ?>
 
